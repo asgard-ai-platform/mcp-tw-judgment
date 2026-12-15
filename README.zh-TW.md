@@ -21,29 +21,22 @@
 - **無需認證** — 司法院裁判書系統為公開端點
 - **獨立解析層** — `parser/` 模組與 HTTP 連接器分離，可離線測試（搭配 fixtures）
 
-## 可用工具
+## 快速開始
 
-| 工具 | 說明 |
-|---|---|
-| `search_judgments` | 裁判書全文關鍵字搜尋，每頁 20 筆。每筆結果包含 `judgment_id`、標題、裁判日期、案由、URL、與摘要片段。 |
-| `get_judgment` | 透過 `judgment_id` 取得單一裁判書的完整內容與基本資料。同時回傳純文字 `content` 與結構化 `paragraphs` 陣列（每段帶 `id`／`section`／`level`／`heading`／`text`，例如 `理由.一.(三).2`），方便 AI 精準引用段落。 |
-| `lookup_legal_term` | 查詢司法院裁判書用語辭典，取得法律名詞在各法領域（民事、刑事、行政、家事）的定義。可透過 `domain` 參數篩選特定法領域。 |
-| `get_judgment_pdf` | 取得判決書 PDF 連結；若傳入 `save_to` 參數或設定環境變數 `MCP_TW_JUDGMENT_DOWNLOAD_DIR`，會直接下載到該路徑並回傳檔案位置，否則只回傳 URL。 |
-
-## 環境需求
+### 環境需求
 
 - Python `3.12+`
 - [`uv`](https://github.com/astral-sh/uv)（建議）或 `pip`
 
-## 安裝
+### 安裝
 
-### 方式 1 — `uvx`（不安裝，按需執行）
+#### 方式 1 — `uvx`（不安裝，按需執行）
 
 ```bash
 uvx mcp-tw-judgment
 ```
 
-### 方式 2 — `pip` / `uv pip`
+#### 方式 2 — `pip` / `uv pip`
 
 ```bash
 pip install mcp-tw-judgment
@@ -53,7 +46,7 @@ uv pip install mcp-tw-judgment
 
 安裝後可直接使用 `mcp-tw-judgment` 指令。
 
-### 方式 3 — 由原始碼安裝
+#### 方式 3 — 由原始碼安裝
 
 ```bash
 git clone https://github.com/asgard-ai-platform/mcp-tw-judgment.git
@@ -62,11 +55,9 @@ uv sync
 uv run mcp-tw-judgment
 ```
 
-## 使用方式
+伺服器透過 stdio 走 MCP 協定，依你的 client 加入設定：
 
-伺服器透過 stdio 走 MCP 協定，依你的 client 加入設定:
-
-### Claude Desktop
+### 搭配 Claude Desktop
 
 `~/Library/Application Support/Claude/claude_desktop_config.json`（macOS）
 或 `%APPDATA%\Claude\claude_desktop_config.json`（Windows）:
@@ -82,7 +73,7 @@ uv run mcp-tw-judgment
 }
 ```
 
-### Claude Code
+### 搭配 Claude Code
 
 加到專案 `.mcp.json`:
 
@@ -135,6 +126,15 @@ MCP server 是由 client（Claude Desktop、Claude Code、Cursor）啟動的，�
 ```
 
 依你用的 client 把上面的 `env` 加到對應設定檔（`claude_desktop_config.json`、`.mcp.json` 或 `~/.cursor/mcp.json`）。改完後重啟 client 才會生效。
+
+## 工具（4）
+
+| 工具 | 說明 |
+|---|---|
+| `search_judgments` | 裁判書全文關鍵字搜尋，每頁 20 筆。每筆結果包含 `judgment_id`、標題、裁判日期、案由、URL、與摘要片段。 |
+| `get_judgment` | 透過 `judgment_id` 取得單一裁判書的完整內容與基本資料。同時回傳純文字 `content` 與結構化 `paragraphs` 陣列（每段帶 `id`／`section`／`level`／`heading`／`text`，例如 `理由.一.(三).2`），方便 AI 精準引用段落。 |
+| `lookup_legal_term` | 查詢司法院裁判書用語辭典，取得法律名詞在各法領域（民事、刑事、行政、家事）的定義。可透過 `domain` 參數篩選特定法領域。 |
+| `get_judgment_pdf` | 取得判決書 PDF 連結；若傳入 `save_to` 參數或設定環境變數 `MCP_TW_JUDGMENT_DOWNLOAD_DIR`，會直接下載到該路徑並回傳檔案位置，否則只回傳 URL。 |
 
 ## 工具使用範例
 
