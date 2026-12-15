@@ -1,18 +1,18 @@
 # MCP Taiwan Judgment Search
 
 [![PyPI version](https://img.shields.io/pypi/v/mcp-tw-judgment)](https://pypi.org/project/mcp-tw-judgment/)
-[![Python](https://img.shields.io/pypi/pyversions/mcp-tw-judgment)](https://pypi.org/project/mcp-tw-judgment/)
+[![Python versions](https://img.shields.io/pypi/pyversions/mcp-tw-judgment)](https://pypi.org/project/mcp-tw-judgment/)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
-[![MCP](https://img.shields.io/badge/MCP-compatible-blue)](https://modelcontextprotocol.io/)
 [![GitHub stars](https://img.shields.io/github/stars/asgard-ai-platform/mcp-tw-judgment)](https://github.com/asgard-ai-platform/mcp-tw-judgment/stargazers)
 [![GitHub issues](https://img.shields.io/github/issues/asgard-ai-platform/mcp-tw-judgment)](https://github.com/asgard-ai-platform/mcp-tw-judgment/issues)
 [![GitHub last commit](https://img.shields.io/github/last-commit/asgard-ai-platform/mcp-tw-judgment)](https://github.com/asgard-ai-platform/mcp-tw-judgment/commits/main)
-
-An MCP server for searching Taiwan judicial judgments, exposing AI-callable tools over [Model Context Protocol (MCP)](https://modelcontextprotocol.io/).
+[![MCP](https://img.shields.io/badge/MCP-compatible-blue)](https://modelcontextprotocol.io/)
 
 [繁體中文](README.zh-TW.md)
 
-## Features
+An MCP server for searching Taiwan judicial judgments, exposing AI-callable tools over [Model Context Protocol (MCP)](https://modelcontextprotocol.io/).
+
+## What This Does
 
 - **Four MCP tools** — full-text search, full-document fetch by ID, PDF download, and legal-term lookup
 - **stdio JSON-RPC 2.0** — standard MCP transport protocol
@@ -21,29 +21,22 @@ An MCP server for searching Taiwan judicial judgments, exposing AI-callable tool
 - **No-auth public endpoint** — 司法院裁判書系統 is fully public; no API keys required
 - **Pure HTML parser layer** — `parser/` is decoupled from HTTP and tested offline with saved fixtures
 
-## Available Tools
+## Quick Start
 
-| Tool | Description |
-|---|---|
-| `search_judgments` | Full-text keyword search across all judicial judgments. Paginated 20 per page. Returns `judgment_id`, title, ruling date, case reason, URL, and a text preview per entry. |
-| `get_judgment` | Fetch the complete text and metadata of a single judgment by its `judgment_id`. Returns both a flat `content` string and a structured `paragraphs` list (each entry has `id`/`section`/`level`/`heading`/`text` — e.g. `理由.一.(三).2`) for precise citation. |
-| `lookup_legal_term` | Look up a legal term in the 司法院裁判書用語辭典. Returns definitions for each applicable legal domain (民事、刑事、行政、家事). Optionally filter by `domain`. |
-| `get_judgment_pdf` | Return or download a judgment's PDF. When `save_to` (arg) or `MCP_TW_JUDGMENT_DOWNLOAD_DIR` (env) is set, the file is saved locally and the path is returned; otherwise only the URL is returned. |
-
-## Requirements
+### Requirements
 
 - Python `3.12+`
 - One of: [`uv`](https://github.com/astral-sh/uv) (recommended) or `pip`
 
-## Installation
+### Install
 
-### Option 1 — `uvx` (no install, runs on demand)
+#### Option 1 — `uvx` (no install, runs on demand)
 
 ```bash
 uvx mcp-tw-judgment
 ```
 
-### Option 2 — `pip` / `uv pip`
+#### Option 2 — `pip` / `uv pip`
 
 ```bash
 pip install mcp-tw-judgment
@@ -53,7 +46,7 @@ uv pip install mcp-tw-judgment
 
 After install, the `mcp-tw-judgment` console script is available.
 
-### Option 3 — From source
+#### Option 3 — From source
 
 ```bash
 git clone https://github.com/asgard-ai-platform/mcp-tw-judgment.git
@@ -62,14 +55,11 @@ uv sync
 uv run mcp-tw-judgment
 ```
 
-## Usage
-
 The server speaks MCP over stdio. Add it to your client of choice:
 
-### Claude Desktop
+### Use with Claude Code
 
-`~/Library/Application Support/Claude/claude_desktop_config.json` (macOS)
-or `%APPDATA%\Claude\claude_desktop_config.json` (Windows):
+Add to your project's `.mcp.json`:
 
 ```json
 {
@@ -82,9 +72,10 @@ or `%APPDATA%\Claude\claude_desktop_config.json` (Windows):
 }
 ```
 
-### Claude Code
+### Use with Claude Desktop
 
-Add to your project's `.mcp.json`:
+`~/Library/Application Support/Claude/claude_desktop_config.json` (macOS)
+or `%APPDATA%\Claude\claude_desktop_config.json` (Windows):
 
 ```json
 {
@@ -135,6 +126,15 @@ MCP servers are launched by the MCP client (Claude Desktop, Claude Code, Cursor)
 ```
 
 Apply this to whichever client config you use (`claude_desktop_config.json`, `.mcp.json`, or `~/.cursor/mcp.json`). Restart the client after editing.
+
+## Tools (4)
+
+| Tool | Description |
+|---|---|
+| `search_judgments` | Full-text keyword search across all judicial judgments. Paginated 20 per page. Returns `judgment_id`, title, ruling date, case reason, URL, and a text preview per entry. |
+| `get_judgment` | Fetch the complete text and metadata of a single judgment by its `judgment_id`. Returns both a flat `content` string and a structured `paragraphs` list (each entry has `id`/`section`/`level`/`heading`/`text` — e.g. `理由.一.(三).2`) for precise citation. |
+| `lookup_legal_term` | Look up a legal term in the 司法院裁判書用語辭典. Returns definitions for each applicable legal domain (民事、刑事、行政、家事). Optionally filter by `domain`. |
+| `get_judgment_pdf` | Return or download a judgment's PDF. When `save_to` (arg) or `MCP_TW_JUDGMENT_DOWNLOAD_DIR` (env) is set, the file is saved locally and the path is returned; otherwise only the URL is returned. |
 
 ## Example Tool Usage
 
